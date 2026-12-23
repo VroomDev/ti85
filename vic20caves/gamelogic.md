@@ -208,7 +208,7 @@ Map `M` / `m` and spawned `M` / `m` use the **same** walker.
 
 ### Spawn
 
-Each game step, if `monsterCount < (liveLevel << 2)`, try **one** spawn.
+On even frames, if `monsterCount <= (liveLevel << 1)+1`, try **one** spawn. Cap is **2×** `liveLevel` **+ 2** (L1: 4, L2: 6, L3: 8).
 
 Kind from the count **before** the spawn: `count & 3` → patrol `M`, else seeker `m`.
 

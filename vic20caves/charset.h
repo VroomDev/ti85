@@ -2,7 +2,7 @@
 #ifndef CHARSET_H
 #define CHARSET_H
 
-static const char* VERSION="v20261119";
+static const char* VERSION="v20261223";
 #define TILE_COUNT 16
 #define TILE_BASE  0x60
 
