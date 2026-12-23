@@ -955,6 +955,21 @@ static void startRun(void)
     clearHelpLine();
 }
 
+/* 
+   Try one spawn if under the level cap.
+   Type is seeker when monsterCount is a multiple of 4, else patrol.
+   Place at (playerxy + 256 + rand512()) & 1023; skip if not blank.
+   Pack facing down, ++monsterCount, then drop a bomb (and a tree in Scrolls). 
+
+LVL Caves  Scrolls   
+1	7	7
+2	9	11
+3	11	15
+4	13	19
+5	15	23
+6	17	27
+7	19	31
+*/
 static void spawnMonster(void)
 {
     unsigned int xy;
@@ -962,16 +977,24 @@ static void spawnMonster(void)
     unsigned char packed;
 
     #ifdef SCROLLS
-    if (monsterCount > (liveLevel << 2)-1) { //L1: 3, L2:7 L3: 11 etc... 
-        return;
-    }
+        if (monsterCount > (liveLevel << 2)+3) { // see chart above
+            return;
+        }
     #else
-    //Caves
-    if (monsterCount > (liveLevel << 1)+1) { //L1: 3, L2:5 L3: 7 etc... 
-        return;
-    }
+        //Caves
+        if (monsterCount > (liveLevel << 1)+5) { // see chart above
+            return;
+        }
     #endif
-    id = (unsigned char)((monsterCount & 3u) ? TILE_PATROL : TILE_SEEKER);
+    // By having these put randomly calls here, there is a chance they may put 
+    // an item even when the monster cannot be placed, but then again there is a chance
+    // that they cannot place an item, so hopefully balances out!
+    #ifdef SCROLLS
+        putTileRandomly(TILE_TREE);   
+    #endif
+    putTileRandomly(TILE_BOMB);
+    // now see if we can place a monster
+    id = (unsigned char)((rand8()>175) ? TILE_PATROL : TILE_SEEKER);
     xy = (playerxy + 256u + ( rand512())) & MAP_WRAP;
     if (cellId(xy) != TILE_BLANK) {
         return;
@@ -979,11 +1002,6 @@ static void spawnMonster(void)
     packed = (unsigned char)(id | (DOWNDIR << 4) );
     playfield[xy] = packed;
     ++monsterCount;
-    #ifdef SCROLLS
-    putTileRandomly(TILE_TREE);   
-    #endif
-    putTileRandomly(TILE_BOMB);
- 
 }
 
 
@@ -1271,18 +1289,18 @@ static void gameStep(void)
     ++frame;
 
     #ifdef SCROLLS
-    if( frame & 1)   movePlayer();
-    moveBullet();
-    moveMonsters(RASTER_OFF_EARLY+2);
-    moveMonsters(RASTER_OFF_EARLY);
-    #else
-    //caves
-    if(frame & 1) {
-        movePlayer();
+        if( frame & 1)   movePlayer();
         moveBullet();
-    }
-    moveMonsters(RASTER_OFF_EARLY+2);
-    moveMonsters(RASTER_OFF_EARLY);
+        if(!(frame & 1)) moveMonsters(RASTER_OFF_EARLY+2);
+        moveMonsters(RASTER_OFF_EARLY);
+    #else
+        //caves
+        if(frame & 1) {
+            movePlayer();
+        }
+        moveBullet(); 
+        if(!(frame & 1)) moveMonsters(RASTER_OFF_EARLY+2);
+        moveMonsters(RASTER_OFF_EARLY);
     #endif 
 }
 
