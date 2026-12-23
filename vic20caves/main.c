@@ -83,7 +83,6 @@ static void shootCell(unsigned int dest, unsigned char hit)
     if (hit == TILE_BOMB) {
         addScore(1);
         playKill();
-        putTileRandomly(TILE_BOMB);
     }else if(hit==TILE_TREE || hit==TILE_WALL){
         playBash();
     }
@@ -225,7 +224,6 @@ static void movePlayer(void){
             playfield[dest] = TILE_BLOOD;
             addScore(1);
             playCoin();
-            putTileRandomly(TILE_BOMB);
         }
     }
 
