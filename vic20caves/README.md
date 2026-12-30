@@ -28,23 +28,82 @@ Built programs live in [`prg/`](prg/). A pack list with blurbs is [`prg/index.ht
 
 ## Controls
 
-It is best to use the joystick. If you want to use the keyboard: shift is fire and C= is jump so you can still walk while shooting or jumping (the VIC only reports one letter key at a time). Press fire or any key on the title to start. The bottom row shows `Joy or Shift C= M,.` as a hint for controls.
+It is best to use the joystick. If you want to use the keyboard: **W/A/X/D** move and **Ctrl** is fire. You can hold several keys at once, so you can walk while shooting or jumping. Press joystick fire or a key such as **RETURN** on the title to start. The help screen shows these controls as a hint.
 
 Joystick works best as it allows for full control.
 
+In two player mode (`*-P2.prg`), player 1 uses the keyboard on the left view and player 2 uses the joystick on the right view.
+
 | Key / stick | Action |
 |-------------|--------|
-| **C=** / up | Jump if grounded |
-| **M** / left | Walk left |
-| **.** / right | Walk right |
-| **,** / down | Fall faster, or bounce high on a cloud |
-| **Shift** / fire | Shoot (you do not walk while firing) |
+| **W** / up | Jump if grounded |
+| **A** / left | Walk left |
+| **D** / right | Walk right |
+| **X** / down | Fall faster, or bounce high on a cloud |
+| **Ctrl** / fire | Shoot (press while moving to keep moving, or while standing still to aim in place) |
+| **H** | Hop to another level by entering its secret code |
 | **P** | Pause; press P again to continue |
-| **Q** | End the run; another run starts |
+| **Q** | Ask to end the run; **Y** ends it and starts another, **N** keeps playing |
 
 After a scroll, the next map loads on its own. After game over, a new run begins.
 
 ## Update history
+
+**30 Dec 2026**
+- Now with cooperative two player mode (two players at the same time).  Use `*-P2.prg` files.
+- Each player gets a side-by-side view: player 1 on the keyboard and player 2 on the joystick. You share lives and keys, and each player has a separate score.
+- New keyboard controls: **W** / **A** / **X** / **D** to move and **Ctrl** to fire. You can hold several keys at once.
+- Level hopping moved from **W** to **H**.
+- **Q** now asks `Quit? y/n` before ending the run.
+
+**23 Dec 2026**
+- Smoother player movement and faster bullets.
+- Better game balance from hours of play testing. More monsters on the early levels, and more of them chase you.
+- Destroying a bomb no longer drops a replacement somewhere else on the map.
+
+**17–18 Nov 2026**
+- Faster game play and many fixes. Monsters are faster too.
+- You start with 7 lives (up from 5) and stay invulnerable longer after a hit.
+- Monsters already on the map now count toward the spawn limit.
+- Difficulty retuned, with more bombs as you progress.
+- Coins, doors, and other background objects fall more slowly.
+
+**15 Nov 2026**
+- Reworked the first Creepy Castle level.
+
+**12 Nov 2026**
+- Random events are less streaky.
+
+**4 Nov 2026**
+- Shootable bricks that reuse the solid brick picture now differ by one pixel.
+
+**2 Nov 2026**
+- More balanced random directions and spawn placement.
+
+**1 Nov 2026**
+- Fixed the key icon staying on the status line after you use the key.
+- Help appears only before a game starts, and its pictures animate.
+
+**28 Oct 2026**
+- New help screen that explains the game with its own pictures.
+- The intro shows an animated preview of the map and keeps your last score on screen.
+- Faster screen drawing and no more flicker on the status line.
+
+**27 Sep 2026**
+- Fixed Creepy Castle levels.
+
+**23–24 Sep 2026**
+- Press **W** and enter the secret code shown at the start of a level to warp back to it.
+- Extra lives now also come at 99, 199, and so on.
+- Caves and Scrolls now share one engine.
+- Fixed wrong graphics in a few rare cases.
+
+**22 Sep 2026**
+- The skull in Creepy Castle is animated.
+
+**20 Sep 2026**
+- Press fire while standing still to aim in place. Press it while moving to keep walking and jumping.
+- The view is slightly wider at 13×8, and the build version is shown on screen.
 
 **18 Sep 2026**
 - You can keep walking and jumping while you hold fire (Shift / joystick fire).

@@ -22,23 +22,102 @@ xvic -memory all -autostart prg/POCMAN.prg
 
 ## Controls
 
-It is best to use the joystick. If you want to use the keyboard: **I/J/L/M** walk and **Shift** is fire (the VIC only reports one letter key at a time). Press fire or any key on the title to start.
+It is best to use the joystick. If you want to use the keyboard: **W/A/X/D** walk and **Ctrl** is fire. Press joystick fire or a key such as **RETURN** on the title to start.
 
 Joystick works best as it allows for full control.
 
+In two player mode (`*-P2.prg`), player 1 uses the keyboard on the left view and player 2 uses the joystick on the right view.
+
 | Key / stick | Action |
 |-------------|--------|
-| **I** / up | Walk up |
-| **J** / left | Walk left |
-| **L** / right | Walk right |
-| **M** / down | Walk down |
-| **Shift** / fire | Shoot (facing stays; a short hold then you can walk while firing) |
+| **W** / up | Walk up |
+| **A** / left | Walk left |
+| **D** / right | Walk right |
+| **X** / down | Walk down |
+| **Ctrl** / fire | Shoot (you stand still while firing and can aim in any direction) |
+| **H** | Hop to another level by entering its secret code |
 | **P** | Pause; press P again to continue |
-| **Q** | End the run; another run starts |
+| **Q** | Ask to end the run; **Y** ends it and starts another, **N** keeps playing |
 
 After a scroll, the next map loads on its own. After game over, a new run begins.
 
 ## Update history
+
+**30 Dec 2026**
+- Now with cooperative two player mode (two players at the same time).  Use `*-P2.prg` files.
+- Each player gets a side-by-side view: player 1 on the keyboard and player 2 on the joystick. You share lives and keys, and each player has a separate score.
+- New keyboard controls: **W** / **A** / **X** / **D** to walk and **Ctrl** to fire. You can hold several keys at once.
+- Level hopping moved from **W** to **H**.
+- **Q** now asks `Quit? y/n` before ending the run.
+
+**23 Dec 2026**
+- Smoother player movement.
+- Better game balance from hours of play testing. More monsters on the early levels, and more of them chase you.
+
+**19 Nov 2026**
+- Pirates: merchant ships move around and try to avoid you.
+- PocMan: the scroll wanders around.
+- Diagonal joystick input now moves you in one direction only.
+
+**17–18 Nov 2026**
+- Faster game play and many fixes. Monsters are faster too.
+- Shoot fire to put it out. It turns into a brick.
+- Shorter shot range, and new sounds for searching trees and angering monsters.
+- You start with 7 lives (up from 5) and stay invulnerable longer after a hit.
+- Monsters already on the map now count toward the spawn limit.
+- Difficulty retuned, with more bombs as you progress.
+- The turbo speed boost after a long walk was removed.
+
+**13 Nov 2026**
+- Friends now shoot at nearby threats and fight harder right after you get hurt.
+
+**12 Nov 2026**
+- Trees hide loot that depends on where they stand: nothing, one coin, or a jackpot of coins.
+- Trees slowly spread, and monsters leave them alone.
+- Friends follow you, and you can bump them out of the way.
+- Characters face the direction they're moving.
+- Random events are less streaky.
+- Improved Tomb, Pirates, and Jovian Lunacy.
+
+**4 Nov 2026**
+- Fixed backgrounds in some levels and made Tomb easier to play.
+- Added missing keys in Aliens and Thief's Treasure.
+- Shootable bricks that reuse the solid brick picture now differ by one pixel.
+
+**2 Nov 2026**
+- More balanced random directions and spawn placement.
+
+**1 Nov 2026**
+- Fixed the key icon staying on the status line after you use the key.
+- Help appears only before a game starts, and its pictures animate.
+
+**28 Oct 2026**
+- New help screen that explains the game with its own pictures.
+- The intro shows an animated preview of the map and keeps your last score on screen.
+- Faster screen drawing and no more flicker on the status line.
+
+**26 Sep 2026**
+- Turbo mode: keep walking and you speed up.
+
+**23–24 Sep 2026**
+- Level warping moved from **S** to **W**, and the title screen mentions it.
+- Ammo lasts longer while you hold fire and recharges faster when you let go.
+- Caves and Scrolls now share one engine.
+- Fixed wrong graphics in a few rare cases.
+
+**22 Sep 2026**
+- Each level shows a secret code. Press **S** and enter a code to warp back to that level.
+
+**20 Sep 2026**
+- Push boulders to shield friends or crush monsters. Boulders can't crush water or lava.
+- Holding fire keeps you in place so you can aim.
+- A click sound tells you when you're out of ammo.
+
+**19 Sep 2026**
+- First playable VIC-20 +32K port: joystick, square 11×11 overhead view, original LVL packs.
+- Keyboard: **I** / **J** / **L** / **M** to walk, **Shift** to fire, and **P** to pause.
+- Holding fire runs down your ammo. Shooting a patrolling monster makes it angry and it chases you.
+- Picking up a tree gives you a coin, and monsters can turn trees into bombs.
 
 
 ## PRG files
