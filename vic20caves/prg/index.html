@@ -141,6 +141,23 @@
     border: 3px solid #000;
     outline: 2px solid var(--cyan);
   }
+  .card.news { border-color: var(--red); }
+  .news h2 { color: var(--red); }
+  .news code { color: var(--green); }
+  .packs a.p2 { color: var(--green); white-space: nowrap; }
+  .packs a.p2:hover { color: var(--cyan); }
+  .history summary {
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .history h3 { margin: 1rem 0 0.3rem; color: var(--yellow); font-size: 0.95rem; }
+  .history ul { margin: 0; padding-left: 1.15rem; }
+  .history li { margin: 0.2rem 0; }
+  .history strong { color: var(--white); }
 </style>
 </head>
 <body>
@@ -157,6 +174,11 @@
     below. In VICE use <code>xvic -memory all</code>. Works on a real Vic-20 too!
   </p>
 
+  <section class="card news">
+    <h2>New: two player mode!</h2>
+    <p>Every game now comes in a cooperative two player version. Pick the green <code>-P2.prg</code> link to play together on side-by-side views. Player 1 uses the keyboard on the left and player 2 uses the joystick on the right. You share lives and keys, and each player has a separate score.</p>
+  </section>
+
   <section class="card story">
     <h2>Story</h2>
     <p>Because there can be many games, the story can change from one file to the next. The best-known story is this:</p>
@@ -168,20 +190,20 @@
   <section class="card">
     <h2>Caves games:</h2>
     <ul class="packs">
-      <li><a href="BUGGY.prg">BUGGY.prg</a> <span class="blurb">DBuggy LVL — Dune Buggy - CB — Find the lost kids!</span>
+      <li><a href="BUGGY.prg">BUGGY.prg</a> <a class="p2" href="BUGGY-P2.prg" title="Two player cooperative mode">BUGGY-P2.prg</a> <span class="blurb">DBuggy LVL — Dune Buggy - CB — Find the lost kids!</span>
         <img class="shot" src="../img/dunebuggy.png" alt="Dune Buggy"></li>
-      <li><a href="CASTLE.prg">CASTLE.prg</a> <span class="blurb">Castle LVL — Creepy Castle — Chris Busch (c)2024</span>
+      <li><a href="CASTLE.prg">CASTLE.prg</a> <a class="p2" href="CASTLE-P2.prg" title="Two player cooperative mode">CASTLE-P2.prg</a> <span class="blurb">Castle LVL — Creepy Castle — Chris Busch (c)2024</span>
         <img class="shot" src="../img/castle.png" alt="Creepy Castle"></li>
-      <li><a href="CAVED2.prg">CAVED2.prg</a> <span class="blurb">Caved! LVL — Explore the Caves — to find glory!</span>
+      <li><a href="CAVED2.prg">CAVED2.prg</a> <a class="p2" href="CAVED2-P2.prg" title="Two player cooperative mode">CAVED2-P2.prg</a> <span class="blurb">Caved! LVL — Explore the Caves — to find glory!</span>
         <img class="shot" src="../img/caved2.png" alt="Explore the Caves"></li>
-      <li><a href="DEEP.prg">DEEP.prg</a> <span class="blurb">Deep LVL — DEEP Caves v2 - CB</span></li>
-      <li><a href="ENTRPRZE.prg">ENTRPRZE.prg</a> <span class="blurb">EntrPrze LVL — NCC 1701-D (4 Levels) — Caves LVL - C Busch</span></li>
-      <li><a href="GRAVITY.prg">GRAVITY.prg</a> <span class="blurb">Blank — Gravity Wins! — Chris Busch</span></li>
-      <li><a href="MRDIG.prg">MRDIG.prg</a> <span class="blurb">Mr Dig! LVL — Mr Dig! - Can you dig your way out?</span>
+      <li><a href="DEEP.prg">DEEP.prg</a> <a class="p2" href="DEEP-P2.prg" title="Two player cooperative mode">DEEP-P2.prg</a> <span class="blurb">Deep LVL — DEEP Caves v2 - CB</span></li>
+      <li><a href="ENTRPRZE.prg">ENTRPRZE.prg</a> <a class="p2" href="ENTRPRZE-P2.prg" title="Two player cooperative mode">ENTRPRZE-P2.prg</a> <span class="blurb">EntrPrze LVL — NCC 1701-D (4 Levels) — Caves LVL - C Busch</span></li>
+      <li><a href="GRAVITY.prg">GRAVITY.prg</a> <a class="p2" href="GRAVITY-P2.prg" title="Two player cooperative mode">GRAVITY-P2.prg</a> <span class="blurb">Blank — Gravity Wins! — Chris Busch</span></li>
+      <li><a href="MRDIG.prg">MRDIG.prg</a> <a class="p2" href="MRDIG-P2.prg" title="Two player cooperative mode">MRDIG-P2.prg</a> <span class="blurb">Mr Dig! LVL — Mr Dig! - Can you dig your way out?</span>
         <img class="shot" src="../img/mrdig.png" alt="Mr Dig!"></li>
-      <li><a href="PIT2.prg">PIT2.prg</a> <span class="blurb">Pit LVL — Dive into the pits! — Fortune awaits!</span></li>
-      <li><a href="STARTREK.prg">STARTREK.prg</a> <span class="blurb">StarTrek LVL — The Enterprizer! — d5w@aegis.nitco.com</span></li>
-      <li><a href="STARTRK2.prg">STARTRK2.prg</a> <span class="blurb">StarTrk2 LVL — StarTrek2-Nick Leskiw — d5w@mail.nitco.com</span></li>
+      <li><a href="PIT2.prg">PIT2.prg</a> <a class="p2" href="PIT2-P2.prg" title="Two player cooperative mode">PIT2-P2.prg</a> <span class="blurb">Pit LVL — Dive into the pits! — Fortune awaits!</span></li>
+      <li><a href="STARTREK.prg">STARTREK.prg</a> <a class="p2" href="STARTREK-P2.prg" title="Two player cooperative mode">STARTREK-P2.prg</a> <span class="blurb">StarTrek LVL — The Enterprizer! — d5w@aegis.nitco.com</span></li>
+      <li><a href="STARTRK2.prg">STARTRK2.prg</a> <a class="p2" href="STARTRK2-P2.prg" title="Two player cooperative mode">STARTRK2-P2.prg</a> <span class="blurb">StarTrk2 LVL — StarTrek2-Nick Leskiw — d5w@mail.nitco.com</span></li>
     </ul>
   </section>
 
@@ -190,29 +212,130 @@
     <h2>Tips</h2>
     <ul>
       <li>You can only carry one key at a time. Use keys wisely.</li>
-      <li>Extra lives when your score hits 50, 150, 250, ... (max 9 lives).</li>
-      <li>Some walls are shootable and may reveal secret passages.</li>
+      <li>You start with 7 lives. Extra lives when your score hits 50, 99, 150, 199, ... (max 9 lives).</li>
+      <li>Some walls are shootable and may reveal secret passages. Look for a brick with one pixel out of place.</li>
       <li>Stomp monsters (and bombs) by landing on them.</li>
       <li>Stand on a cloud and press Down to bounce high.</li>
+      <li>Press fire while standing still to aim in place, or while moving to keep walking and jumping.</li>
     </ul>
   </section>
 
   <section class="card play">
     <h2>How to Play (keyboard and joystick)</h2>
-    <p>Keys and joystick may be used together. Fire is Shift and jump is C= so you can hold them and still walk (the VIC only reports one letter key at a time). Bottom row: <code>Joy or Shift C= M,.</code> Press fire or any key at the title to start; hold time seeds the random numbers.</p>
+    <p>In single player, keys and joystick may be used together. Move with W/A/X/D and fire with Ctrl. You can hold several keys at once, so you can walk while shooting or jumping. Press joystick fire or a key such as RETURN at the title to start; hold time seeds the random numbers.</p>
+    <p>In two player mode, player 1 uses the keyboard and player 2 uses the joystick.</p>
     <table class="keys">
       <tr><th>Key / stick</th><th>Action</th></tr>
-      <tr><td>C= / joy up</td><td>jump if grounded</td></tr>
-      <tr><td>M / joy left</td><td>walk left</td></tr>
-      <tr><td>. / joy right</td><td>walk right</td></tr>
-      <tr><td>, / joy down</td><td>fall faster, or bounce high on a cloud</td></tr>
-      <tr><td>Shift / fire</td><td>shoot (facing stays; you do not walk while firing)</td></tr>
-      <tr><td>Q</td><td>quit this run./td></tr>
+      <tr><td>W / joy up</td><td>jump if grounded</td></tr>
+      <tr><td>A / joy left</td><td>walk left</td></tr>
+      <tr><td>D / joy right</td><td>walk right</td></tr>
+      <tr><td>X / joy down</td><td>fall faster, or bounce high on a cloud</td></tr>
+      <tr><td>Ctrl / fire</td><td>shoot (press while moving to keep moving, or while standing still to aim in place)</td></tr>
+      <tr><td>Q</td><td>quit this run; press Y to confirm or N to keep playing</td></tr>
       <tr><td>P</td><td>pause; press P again to continue</td></tr>
-      <tr><td>W</td><td>open the warp entry and type a secret code to jump to another level</td></tr>
+      <tr><td>H</td><td>open the hop entry and type a secret code to jump to another level</td></tr>
     </table>
-    <p>Each time a level starts, the screen shows <code>New Level! SCODE:</code> and a two-character code. Write that code down. Press W during play, then enter the code to warp back to that level later.</p>
+    <p>Each time a level starts, the screen shows <code>New Level! SCODE:</code> and a two-character code. Write that code down. Press H during play, then enter the code to hop back to that level later.</p>
     <p>After a scroll the next level begins.</p>
+  </section>
+
+  <section class="card history">
+    <details>
+      <summary>Update history</summary>
+      <h3>30 Dec 2026</h3>
+      <ul>
+        <li>Now with cooperative two player mode (two players at the same time).  Use <code>*-P2.prg</code> files.</li>
+        <li>Each player gets a side-by-side view: player 1 on the keyboard and player 2 on the joystick. You share lives and keys, and each player has a separate score.</li>
+        <li>New keyboard controls: <strong>W</strong> / <strong>A</strong> / <strong>X</strong> / <strong>D</strong> to move and <strong>Ctrl</strong> to fire. You can hold several keys at once.</li>
+        <li>Level hopping moved from <strong>W</strong> to <strong>H</strong>.</li>
+        <li><strong>Q</strong> now asks <code>Quit? y/n</code> before ending the run.</li>
+      </ul>
+      <h3>23 Dec 2026</h3>
+      <ul>
+        <li>Smoother player movement and faster bullets.</li>
+        <li>Better game balance from hours of play testing. More monsters on the early levels, and more of them chase you.</li>
+        <li>Destroying a bomb no longer drops a replacement somewhere else on the map.</li>
+      </ul>
+      <h3>17–18 Nov 2026</h3>
+      <ul>
+        <li>Faster game play and many fixes. Monsters are faster too.</li>
+        <li>You start with 7 lives (up from 5) and stay invulnerable longer after a hit.</li>
+        <li>Monsters already on the map now count toward the spawn limit.</li>
+        <li>Difficulty retuned, with more bombs as you progress.</li>
+        <li>Coins, doors, and other background objects fall more slowly.</li>
+      </ul>
+      <h3>15 Nov 2026</h3>
+      <ul>
+        <li>Reworked the first Creepy Castle level.</li>
+      </ul>
+      <h3>12 Nov 2026</h3>
+      <ul>
+        <li>Random events are less streaky.</li>
+      </ul>
+      <h3>4 Nov 2026</h3>
+      <ul>
+        <li>Shootable bricks that reuse the solid brick picture now differ by one pixel.</li>
+      </ul>
+      <h3>2 Nov 2026</h3>
+      <ul>
+        <li>More balanced random directions and spawn placement.</li>
+      </ul>
+      <h3>1 Nov 2026</h3>
+      <ul>
+        <li>Fixed the key icon staying on the status line after you use the key.</li>
+        <li>Help appears only before a game starts, and its pictures animate.</li>
+      </ul>
+      <h3>28 Oct 2026</h3>
+      <ul>
+        <li>New help screen that explains the game with its own pictures.</li>
+        <li>The intro shows an animated preview of the map and keeps your last score on screen.</li>
+        <li>Faster screen drawing and no more flicker on the status line.</li>
+      </ul>
+      <h3>27 Sep 2026</h3>
+      <ul>
+        <li>Fixed Creepy Castle levels.</li>
+      </ul>
+      <h3>23–24 Sep 2026</h3>
+      <ul>
+        <li>Press <strong>W</strong> and enter the secret code shown at the start of a level to warp back to it.</li>
+        <li>Extra lives now also come at 99, 199, and so on.</li>
+        <li>Caves and Scrolls now share one engine.</li>
+        <li>Fixed wrong graphics in a few rare cases.</li>
+      </ul>
+      <h3>22 Sep 2026</h3>
+      <ul>
+        <li>The skull in Creepy Castle is animated.</li>
+      </ul>
+      <h3>20 Sep 2026</h3>
+      <ul>
+        <li>Press fire while standing still to aim in place. Press it while moving to keep walking and jumping.</li>
+        <li>The view is slightly wider at 13×8, and the build version is shown on screen.</li>
+      </ul>
+      <h3>18 Sep 2026</h3>
+      <ul>
+        <li>You can keep walking and jumping while you hold fire (Shift / joystick fire).</li>
+        <li>Jump while shooting is less sticky.</li>
+        <li>Dune Buggy: a short map row was dropping a whole cave; that pack now has all eight levels.</li>
+        <li>The other packs in the list are in <code>prg/</code> and play the same way.</li>
+      </ul>
+      <h3>17 Sep 2026</h3>
+      <ul>
+        <li>Keyboard chords: <strong>Shift</strong> fire, <strong>C=</strong> jump, <strong>M</strong> / <strong>,</strong> / <strong>.</strong> to walk (the VIC only sees one letter key at a time).</li>
+        <li>Bottom row hint: <code>Joy or Shift C= M,.</code></li>
+        <li>Pause with <strong>P</strong>; <strong>P</strong> again to continue.</li>
+        <li>Monster turns feel even; they no longer zip when they walk with the scan.</li>
+      </ul>
+      <h3>16 Sep 2026</h3>
+      <ul>
+        <li>Touching a pack of monsters does not chew through lives as fast (brief invuln, purple flash).</li>
+        <li>No constant chirp; you hear coins, hits, and kills.</li>
+        <li>Play is smoother.</li>
+      </ul>
+      <h3>15 Sep 2026</h3>
+      <ul>
+        <li>Early playable VIC-20 +32K port: joystick, 12×8 view, original LVL packs.</li>
+      </ul>
+    </details>
   </section>
 
   </div>

@@ -141,6 +141,23 @@
     border: 3px solid #000;
     outline: 2px solid var(--cyan);
   }
+  .card.news { border-color: var(--red); }
+  .news h2 { color: var(--red); }
+  .news code { color: var(--green); }
+  .packs a.p2 { color: var(--green); white-space: nowrap; }
+  .packs a.p2:hover { color: var(--cyan); }
+  .history summary {
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .history h3 { margin: 1rem 0 0.3rem; color: var(--yellow); font-size: 0.95rem; }
+  .history ul { margin: 0; padding-left: 1.15rem; }
+  .history li { margin: 0.2rem 0; }
+  .history strong { color: var(--white); }
 </style>
 </head>
 <body>
@@ -155,6 +172,11 @@
     Each of these .prg files are individual games compiled for the VIC-20 with 32K.  In VICE use <code>xvic -memory all</code>. Works on a real Vic-20 too!
   </p>
 
+  <section class="card news">
+    <h2>New: two player mode!</h2>
+    <p>Every game now comes in a cooperative two player version. Pick the green <code>-P2.prg</code> link to play together on side-by-side views. Player 1 uses the keyboard on the left and player 2 uses the joystick on the right. You share lives and keys, and each player has a separate score.</p>
+  </section>
+
   <section class="card story">
     <h2>Story</h2>
     <p>Because there can be many compiled games, the story can change from one file to the next. The best-known story is this:</p>
@@ -166,25 +188,25 @@
   <section class="card">
     <h2>Scrolls Games</h2>
     <ul class="packs">
-      <li><a href="ALIENS.prg">ALIENS.prg</a> <span class="blurb">Aliens v1.0 by MM — Scrolls LVL</span> <a href="../../slvl/ALIENS.TXT">ALIENS.TXT</a></li>
-      <li><a href="PIRATES.prg">PIRATES.prg</a> <span class="blurb">Pirates for Scrolls</span>
+      <li><a href="ALIENS.prg">ALIENS.prg</a> <a class="p2" href="ALIENS-P2.prg" title="Two player cooperative mode">ALIENS-P2.prg</a> <span class="blurb">Aliens v1.0 by MM — Scrolls LVL</span> <a href="../../slvl/ALIENS.TXT">ALIENS.TXT</a></li>
+      <li><a href="PIRATES.prg">PIRATES.prg</a> <a class="p2" href="PIRATES-P2.prg" title="Two player cooperative mode">PIRATES-P2.prg</a> <span class="blurb">Pirates for Scrolls — Chase down the merchant ships!</span>
         <img class="shot" src="../img/pirates.png" alt="Pirates for Scrolls"></li>
-      <li><a href="POCMAN.prg">POCMAN.prg</a> <span class="blurb">PocMan — Save your friend!</span> <a href="../../slvl/POCMAN.TXT">POCMAN.TXT</a>
+      <li><a href="POCMAN.prg">POCMAN.prg</a> <a class="p2" href="POCMAN-P2.prg" title="Two player cooperative mode">POCMAN-P2.prg</a> <span class="blurb">PocMan — Save your friend! Catch the wandering scroll.</span> <a href="../../slvl/POCMAN.TXT">POCMAN.TXT</a>
         <img class="shot" src="../img/pocmon.png" alt="PocMan"></li>
-      <li><a href="RMAZE.prg">RMAZE.prg</a> <span class="blurb">RMaze — Can you solve the mazes?</span></li>
-      <li><a href="ROBOTW.prg">ROBOTW.prg</a> <span class="blurb">Robot World — Gotta get an A!</span> <a href="../../slvl/ROBOTW.TXT">ROBOTW.TXT</a>
+      <li><a href="RMAZE.prg">RMAZE.prg</a> <a class="p2" href="RMAZE-P2.prg" title="Two player cooperative mode">RMAZE-P2.prg</a> <span class="blurb">RMaze — Can you solve the mazes?</span></li>
+      <li><a href="ROBOTW.prg">ROBOTW.prg</a> <a class="p2" href="ROBOTW-P2.prg" title="Two player cooperative mode">ROBOTW-P2.prg</a> <span class="blurb">Robot World — Gotta get an A!</span> <a href="../../slvl/ROBOTW.TXT">ROBOTW.TXT</a>
         <img class="shot" src="../img/robotworld.png" alt="Robot World"></li>
-      <li><a href="SLEVEL.prg">SLEVEL.prg</a> <span class="blurb">Scroll Searching — Can U beat 4 levels?</span></li>
-      <li><a href="SPACE.prg">SPACE.prg</a> <span class="blurb">Jovian Lunacy — Jupiter awaits!</span> <a href="../../slvl/SPACE.TXT">SPACE.TXT</a>
+      <li><a href="SLEVEL.prg">SLEVEL.prg</a> <a class="p2" href="SLEVEL-P2.prg" title="Two player cooperative mode">SLEVEL-P2.prg</a> <span class="blurb">Scroll Searching — Can U beat 4 levels?</span></li>
+      <li><a href="SPACE.prg">SPACE.prg</a> <a class="p2" href="SPACE-P2.prg" title="Two player cooperative mode">SPACE-P2.prg</a> <span class="blurb">Jovian Lunacy — Jupiter awaits!</span> <a href="../../slvl/SPACE.TXT">SPACE.TXT</a>
         <img class="shot" src="../img/space.png" alt="Jovian Lunacy"></li>
-      <li><a href="SPECTRE.prg">SPECTRE.prg</a> <span class="blurb">Spectre — Larry Futhey</span> <a href="../../slvl/SPECTRE.TXT">SPECTRE.TXT</a></li>
-      <li><a href="TBMAZE.prg">TBMAZE.prg</a> <span class="blurb">RazorTB's Mazelvls — Tony Bennett</span> <a href="../../slvl/TBLVL.TXT">TBLVL.TXT</a></li>
-      <li><a href="TBMIND.prg">TBMIND.prg</a> <span class="blurb">Mind levels — Tony Bennett</span> <a href="../../slvl/TBLVL.TXT">TBLVL.TXT</a></li>
-      <li><a href="THIEF.prg">THIEF.prg</a> <span class="blurb">Thief's Treasure — Rob Linwood</span> <a href="../../slvl/THIEF.TXT">THIEF.TXT</a></li>
-      <li><a href="TOMB.prg">TOMB.prg</a> <span class="blurb">Tomb Archaeologist — Christopher Busch</span></li>
-      <li><a href="TUT.prg">TUT.prg</a> <span class="blurb">King Tut — You must find him.</span>
+      <li><a href="SPECTRE.prg">SPECTRE.prg</a> <a class="p2" href="SPECTRE-P2.prg" title="Two player cooperative mode">SPECTRE-P2.prg</a> <span class="blurb">Spectre — Larry Futhey</span> <a href="../../slvl/SPECTRE.TXT">SPECTRE.TXT</a></li>
+      <li><a href="TBMAZE.prg">TBMAZE.prg</a> <a class="p2" href="TBMAZE-P2.prg" title="Two player cooperative mode">TBMAZE-P2.prg</a> <span class="blurb">RazorTB's Mazelvls — Tony Bennett</span> <a href="../../slvl/TBLVL.TXT">TBLVL.TXT</a></li>
+      <li><a href="TBMIND.prg">TBMIND.prg</a> <a class="p2" href="TBMIND-P2.prg" title="Two player cooperative mode">TBMIND-P2.prg</a> <span class="blurb">Mind levels — Tony Bennett</span> <a href="../../slvl/TBLVL.TXT">TBLVL.TXT</a></li>
+      <li><a href="THIEF.prg">THIEF.prg</a> <a class="p2" href="THIEF-P2.prg" title="Two player cooperative mode">THIEF-P2.prg</a> <span class="blurb">Thief's Treasure — Rob Linwood</span> <a href="../../slvl/THIEF.TXT">THIEF.TXT</a></li>
+      <li><a href="TOMB.prg">TOMB.prg</a> <a class="p2" href="TOMB-P2.prg" title="Two player cooperative mode">TOMB-P2.prg</a> <span class="blurb">Tomb Archaeologist — Christopher Busch — Protect your friends!</span></li>
+      <li><a href="TUT.prg">TUT.prg</a> <a class="p2" href="TUT-P2.prg" title="Two player cooperative mode">TUT-P2.prg</a> <span class="blurb">King Tut — You must find him.</span>
         <img class="shot" src="../img/tut.png" alt="King Tut"></li>
-      <li><a href="WILD.prg">WILD.prg</a> <span class="blurb">Wild World</span></li>
+      <li><a href="WILD.prg">WILD.prg</a> <a class="p2" href="WILD-P2.prg" title="Two player cooperative mode">WILD-P2.prg</a> <span class="blurb">Wild World</span></li>
     </ul>
   </section>
 
@@ -193,8 +215,14 @@
     <h2>Tips</h2>
     <ul>
       <li>You can only carry one key at a time. Use keys wisely.</li>
-      <li>Extra lives when your score hits 50, 150, 250, ... (max 9 lives).</li>
+      <li>You start with 7 lives. Extra lives when your score hits 50, 99, 150, 199, ... (max 9 lives).</li>
       <li>Some walls are shootable and may reveal secret passages.</li>
+      <li>Holding fire runs down your ammo. Let go to recharge.</li>
+      <li>Shooting a patrolling monster makes it angry and it chases you. Shoot it again to finish it.</li>
+      <li>Shoot fire to put it out. It turns into a brick.</li>
+      <li>Push boulders to shield friends or crush monsters.</li>
+      <li>Bump into trees to search them for coins. A few hide a jackpot.</li>
+      <li>Protect your friends. If a monster touches one, you lose a life. Friends follow you and shoot back.</li>
       <li>Each game has a unique story.</li>
       <li>The world is very fertile with respawning.</li>
     </ul>
@@ -202,20 +230,118 @@
 
   <section class="card play">
     <h2>How to Play (keyboard and joystick)</h2>
-    <p>Keys and joystick may be used together. Walk with I/J/L/M and fire with Shift (the VIC only reports one letter key at a time). Press fire or any key at the title to start; hold time seeds the random numbers.</p>
+    <p>In single player, keys and joystick may be used together. Walk with W/A/X/D and fire with Ctrl. Press joystick fire or a key such as RETURN at the title to start; hold time seeds the random numbers.</p>
+    <p>In two player mode, player 1 uses the keyboard and player 2 uses the joystick.</p>
     <table class="keys">
       <tr><th>Key / stick</th><th>Action</th></tr>
-      <tr><td>I / joy up</td><td>walk up</td></tr>
-      <tr><td>J / joy left</td><td>walk left</td></tr>
-      <tr><td>L / joy right</td><td>walk right</td></tr>
-      <tr><td>M / joy down</td><td>walk down</td></tr>
-      <tr><td>Shift / fire</td><td>shoot (facing stays; a short hold then you can walk while firing)</td></tr>
-      <tr><td>Q</td><td>quit this run</td></tr>
+      <tr><td>W / joy up</td><td>walk up</td></tr>
+      <tr><td>A / joy left</td><td>walk left</td></tr>
+      <tr><td>D / joy right</td><td>walk right</td></tr>
+      <tr><td>X / joy down</td><td>walk down</td></tr>
+      <tr><td>Ctrl / fire</td><td>shoot (you stand still while firing and can aim in any direction)</td></tr>
+      <tr><td>Q</td><td>quit this run; press Y to confirm or N to keep playing</td></tr>
       <tr><td>P</td><td>pause; press P again to continue</td></tr>
-      <tr><td>W</td><td>open the warp entry and type a secret code to jump to another level</td></tr>
+      <tr><td>H</td><td>open the hop entry and type a secret code to jump to another level</td></tr>
     </table>
-    <p>Each time a level starts, the screen shows <code>New Level! SCODE:</code> and a two-character code. Write that code down. Press W during play, then enter the code to warp back to that level later.</p>
+    <p>Each time a level starts, the screen shows <code>New Level! SCODE:</code> and a two-character code. Write that code down. Press H during play, then enter the code to hop back to that level later.</p>
     <p>After a scroll the next level begins.</p>
+  </section>
+
+  <section class="card history">
+    <details>
+      <summary>Update history</summary>
+      <h3>30 Dec 2026</h3>
+      <ul>
+        <li>Now with cooperative two player mode (two players at the same time).  Use <code>*-P2.prg</code> files.</li>
+        <li>Each player gets a side-by-side view: player 1 on the keyboard and player 2 on the joystick. You share lives and keys, and each player has a separate score.</li>
+        <li>New keyboard controls: <strong>W</strong> / <strong>A</strong> / <strong>X</strong> / <strong>D</strong> to walk and <strong>Ctrl</strong> to fire. You can hold several keys at once.</li>
+        <li>Level hopping moved from <strong>W</strong> to <strong>H</strong>.</li>
+        <li><strong>Q</strong> now asks <code>Quit? y/n</code> before ending the run.</li>
+      </ul>
+      <h3>23 Dec 2026</h3>
+      <ul>
+        <li>Smoother player movement.</li>
+        <li>Better game balance from hours of play testing. More monsters on the early levels, and more of them chase you.</li>
+      </ul>
+      <h3>19 Nov 2026</h3>
+      <ul>
+        <li>Pirates: merchant ships move around and try to avoid you.</li>
+        <li>PocMan: the scroll wanders around.</li>
+        <li>Diagonal joystick input now moves you in one direction only.</li>
+      </ul>
+      <h3>17–18 Nov 2026</h3>
+      <ul>
+        <li>Faster game play and many fixes. Monsters are faster too.</li>
+        <li>Shoot fire to put it out. It turns into a brick.</li>
+        <li>Shorter shot range, and new sounds for searching trees and angering monsters.</li>
+        <li>You start with 7 lives (up from 5) and stay invulnerable longer after a hit.</li>
+        <li>Monsters already on the map now count toward the spawn limit.</li>
+        <li>Difficulty retuned, with more bombs as you progress.</li>
+        <li>The turbo speed boost after a long walk was removed.</li>
+      </ul>
+      <h3>13 Nov 2026</h3>
+      <ul>
+        <li>Friends now shoot at nearby threats and fight harder right after you get hurt.</li>
+      </ul>
+      <h3>12 Nov 2026</h3>
+      <ul>
+        <li>Trees hide loot that depends on where they stand: nothing, one coin, or a jackpot of coins.</li>
+        <li>Trees slowly spread, and monsters leave them alone.</li>
+        <li>Friends follow you, and you can bump them out of the way.</li>
+        <li>Characters face the direction they're moving.</li>
+        <li>Random events are less streaky.</li>
+        <li>Improved Tomb, Pirates, and Jovian Lunacy.</li>
+      </ul>
+      <h3>4 Nov 2026</h3>
+      <ul>
+        <li>Fixed backgrounds in some levels and made Tomb easier to play.</li>
+        <li>Added missing keys in Aliens and Thief's Treasure.</li>
+        <li>Shootable bricks that reuse the solid brick picture now differ by one pixel.</li>
+      </ul>
+      <h3>2 Nov 2026</h3>
+      <ul>
+        <li>More balanced random directions and spawn placement.</li>
+      </ul>
+      <h3>1 Nov 2026</h3>
+      <ul>
+        <li>Fixed the key icon staying on the status line after you use the key.</li>
+        <li>Help appears only before a game starts, and its pictures animate.</li>
+      </ul>
+      <h3>28 Oct 2026</h3>
+      <ul>
+        <li>New help screen that explains the game with its own pictures.</li>
+        <li>The intro shows an animated preview of the map and keeps your last score on screen.</li>
+        <li>Faster screen drawing and no more flicker on the status line.</li>
+      </ul>
+      <h3>26 Sep 2026</h3>
+      <ul>
+        <li>Turbo mode: keep walking and you speed up.</li>
+      </ul>
+      <h3>23–24 Sep 2026</h3>
+      <ul>
+        <li>Level warping moved from <strong>S</strong> to <strong>W</strong>, and the title screen mentions it.</li>
+        <li>Ammo lasts longer while you hold fire and recharges faster when you let go.</li>
+        <li>Caves and Scrolls now share one engine.</li>
+        <li>Fixed wrong graphics in a few rare cases.</li>
+      </ul>
+      <h3>22 Sep 2026</h3>
+      <ul>
+        <li>Each level shows a secret code. Press <strong>S</strong> and enter a code to warp back to that level.</li>
+      </ul>
+      <h3>20 Sep 2026</h3>
+      <ul>
+        <li>Push boulders to shield friends or crush monsters. Boulders can't crush water or lava.</li>
+        <li>Holding fire keeps you in place so you can aim.</li>
+        <li>A click sound tells you when you're out of ammo.</li>
+      </ul>
+      <h3>19 Sep 2026</h3>
+      <ul>
+        <li>First playable VIC-20 +32K port: joystick, square 11×11 overhead view, original LVL packs.</li>
+        <li>Keyboard: <strong>I</strong> / <strong>J</strong> / <strong>L</strong> / <strong>M</strong> to walk, <strong>Shift</strong> to fire, and <strong>P</strong> to pause.</li>
+        <li>Holding fire runs down your ammo. Shooting a patrolling monster makes it angry and it chases you.</li>
+        <li>Picking up a tree gives you a coin, and monsters can turn trees into bombs.</li>
+      </ul>
+    </details>
   </section>
 
   </div>
