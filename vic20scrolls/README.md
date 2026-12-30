@@ -124,25 +124,25 @@ After a scroll, the next map loads on its own. After game over, a new run begins
 
 Each `.prg` is one LVL pack compiled into a loadable VIC-20 program (`SYS 8192` after load). `build.bat` writes `prg/POCMAN.prg` from `../slvl/POCMAN.LVL`. `build-all.bat` builds every pack from `../slvl/*.LVL`.
 
-| File | Pack |
-|------|------|
-| [ALIENS.prg](prg/ALIENS.prg) | Aliens v1.0 by MM |
-| [BLANK.prg](prg/BLANK.prg) | Blank LVL |
-| [EXAMPLE.prg](prg/EXAMPLE.prg) | Example LVL |
-| [PIRATES.prg](prg/PIRATES.prg) | Pirates for Scrolls |
-| [POCMAN.prg](prg/POCMAN.prg) | PocMan — Save your friend! |
-| [RMAZE.prg](prg/RMAZE.prg) | RMaze — Can you solve the mazes? |
-| [ROBOTW.prg](prg/ROBOTW.prg) | Robot World — Gotta get an A! |
-| [SIMPLE.prg](prg/SIMPLE.prg) | Simple LVL |
-| [SLEVEL.prg](prg/SLEVEL.prg) | Scroll Searching |
-| [SPACE.prg](prg/SPACE.prg) | Jovian Lunacy |
-| [SPECTRE.prg](prg/SPECTRE.prg) | Spectre (Larry Futhey) |
-| [TBMAZE.prg](prg/TBMAZE.prg) | RazorTB's Mazelvls |
-| [TBMIND.prg](prg/TBMIND.prg) | Mind levels |
-| [THIEF.prg](prg/THIEF.prg) | Thief's Treasure (Rob Linwood) |
-| [TOMB.prg](prg/TOMB.prg) | Tomb Archaeologist |
-| [TUT.prg](prg/TUT.prg) | King Tut |
-| [WILD.prg](prg/WILD.prg) | Wild World |
+| 1 player game | 2 player game | Description |
+|---------------|---------------|-------------|
+| [ALIENS.prg](prg/ALIENS.prg) | [ALIENS-P2.prg](prg/ALIENS-P2.prg) | Aliens v1.0 by MM |
+| [BLANK.prg](prg/BLANK.prg) | [BLANK-P2.prg](prg/BLANK-P2.prg) | Blank LVL |
+| [EXAMPLE.prg](prg/EXAMPLE.prg) | [EXAMPLE-P2.prg](prg/EXAMPLE-P2.prg) | Example LVL |
+| [PIRATES.prg](prg/PIRATES.prg) | [PIRATES-P2.prg](prg/PIRATES-P2.prg) | Pirates for Scrolls |
+| [POCMAN.prg](prg/POCMAN.prg) | [POCMAN-P2.prg](prg/POCMAN-P2.prg) | PocMan — Save your friend! |
+| [RMAZE.prg](prg/RMAZE.prg) | [RMAZE-P2.prg](prg/RMAZE-P2.prg) | RMaze — Can you solve the mazes? |
+| [ROBOTW.prg](prg/ROBOTW.prg) | [ROBOTW-P2.prg](prg/ROBOTW-P2.prg) | Robot World — Gotta get an A! |
+| [SIMPLE.prg](prg/SIMPLE.prg) | [SIMPLE-P2.prg](prg/SIMPLE-P2.prg) | Simple LVL |
+| [SLEVEL.prg](prg/SLEVEL.prg) | [SLEVEL-P2.prg](prg/SLEVEL-P2.prg) | Scroll Searching |
+| [SPACE.prg](prg/SPACE.prg) | [SPACE-P2.prg](prg/SPACE-P2.prg) | Jovian Lunacy |
+| [SPECTRE.prg](prg/SPECTRE.prg) | [SPECTRE-P2.prg](prg/SPECTRE-P2.prg) | Spectre (Larry Futhey) |
+| [TBMAZE.prg](prg/TBMAZE.prg) | [TBMAZE-P2.prg](prg/TBMAZE-P2.prg) | RazorTB's Mazelvls |
+| [TBMIND.prg](prg/TBMIND.prg) | [TBMIND-P2.prg](prg/TBMIND-P2.prg) | Mind levels |
+| [THIEF.prg](prg/THIEF.prg) | [THIEF-P2.prg](prg/THIEF-P2.prg) | Thief's Treasure (Rob Linwood) |
+| [TOMB.prg](prg/TOMB.prg) | [TOMB-P2.prg](prg/TOMB-P2.prg) | Tomb Archaeologist |
+| [TUT.prg](prg/TUT.prg) | [TUT-P2.prg](prg/TUT-P2.prg) | King Tut |
+| [WILD.prg](prg/WILD.prg) | [WILD-P2.prg](prg/WILD-P2.prg) | Wild World |
 
 ## Cool Gaming tricks
 

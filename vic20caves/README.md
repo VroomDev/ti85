@@ -129,21 +129,21 @@ After a scroll, the next map loads on its own. After game over, a new run begins
 
 Each `.prg` is one LVL pack compiled into a loadable VIC-20 program (`SYS 8192` after load). `build.bat CASTLE.LVL` writes `prg/CASTLE.prg`. `build-all.bat` builds every pack from `../clvl/*.LVL`.
 
-| File | Pack |
-|------|------|
-| [BLANK.prg](prg/BLANK.prg) | Blank LVL |
-| [BUGGY.prg](prg/BUGGY.prg) | Dune Buggy — find the lost kids |
-| [CASTLE.prg](prg/CASTLE.prg) | Creepy Castle (Chris Busch) |
-| [CAVED2.prg](prg/CAVED2.prg) | Explore the caves |
-| [CBLANK.prg](prg/CBLANK.prg) | (blank pack) |
-| [DEEP.prg](prg/DEEP.prg) | Deep Caves |
-| [ENTRPRZE.prg](prg/ENTRPRZE.prg) | NCC 1701-D |
-| [GRAVITY.prg](prg/GRAVITY.prg) | Gravity Wins! |
-| [MRDIG.prg](prg/MRDIG.prg) | Mr Dig! |
-| [PIT.prg](prg/PIT.prg) | Dive into the pits |
-| [PIT2.prg](prg/PIT2.prg) | Pits, another layout |
-| [STARTREK.prg](prg/STARTREK.prg) | The Enterprizer |
-| [STARTRK2.prg](prg/STARTRK2.prg) | StarTrek2 (Nick Leskiw) |
+| 1 player game | 2 player game | Description |
+|---------------|---------------|-------------|
+| [BLANK.prg](prg/BLANK.prg) | [BLANK-P2.prg](prg/BLANK-P2.prg) | Blank LVL |
+| [BUGGY.prg](prg/BUGGY.prg) | [BUGGY-P2.prg](prg/BUGGY-P2.prg) | Dune Buggy — find the lost kids |
+| [CASTLE.prg](prg/CASTLE.prg) | [CASTLE-P2.prg](prg/CASTLE-P2.prg) | Creepy Castle (Chris Busch) |
+| [CAVED2.prg](prg/CAVED2.prg) | [CAVED2-P2.prg](prg/CAVED2-P2.prg) | Explore the caves |
+| [CBLANK.prg](prg/CBLANK.prg) | [CBLANK-P2.prg](prg/CBLANK-P2.prg) | (blank pack) |
+| [DEEP.prg](prg/DEEP.prg) | [DEEP-P2.prg](prg/DEEP-P2.prg) | Deep Caves |
+| [ENTRPRZE.prg](prg/ENTRPRZE.prg) | [ENTRPRZE-P2.prg](prg/ENTRPRZE-P2.prg) | NCC 1701-D |
+| [GRAVITY.prg](prg/GRAVITY.prg) | [GRAVITY-P2.prg](prg/GRAVITY-P2.prg) | Gravity Wins! |
+| [MRDIG.prg](prg/MRDIG.prg) | [MRDIG-P2.prg](prg/MRDIG-P2.prg) | Mr Dig! |
+| [PIT.prg](prg/PIT.prg) | [PIT-P2.prg](prg/PIT-P2.prg) | Dive into the pits |
+| [PIT2.prg](prg/PIT2.prg) | [PIT2-P2.prg](prg/PIT2-P2.prg) | Pits, another layout |
+| [STARTREK.prg](prg/STARTREK.prg) | [STARTREK-P2.prg](prg/STARTREK-P2.prg) | The Enterprizer |
+| [STARTRK2.prg](prg/STARTRK2.prg) | [STARTRK2-P2.prg](prg/STARTRK2-P2.prg) | StarTrek2 (Nick Leskiw) |
 
 ![Mr Dig!](img/mrdig.png)
 
