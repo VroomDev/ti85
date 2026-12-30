@@ -188,6 +188,7 @@ Solid. Walls and trees are shootable (shot → stain). Bricks (`b`) are not.
 
 - At most one. Range **4**. Picture and color same as cloud `B`.
 - Spawn if none in flight. Direction = facing. Start on the player cell; first step leaves the player.
+- Side-by-side (`CASTLE-P2.prg`): keyboard player and joystick player each have their own bullet. The joystick player’s map cell is a real player, so `moveMonsters` does not auto-fire from it.
 - Moves **every** game step.
 - Non-blank dest: `shootCell` if shootable (or dest is stain `S`), then despawn. Extra +1 if bomb. Stain is erased to blank, not replaced with another stain.
 - Always rewrite the player onto the player cell after the bullet step.

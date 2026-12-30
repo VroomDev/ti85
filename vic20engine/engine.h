@@ -98,17 +98,19 @@
 #define KEY_M        36
 #define KEY_PERIOD   37
 #define KEY_S        41
+#define KEY_Y        11
+#define KEY_N        28
 
 #define KEY_Q        48
 #define KEY_W        9
-#define JOY_PA       0x9111u
-#define JOY_PB       0x9120u
-#define JOY_DDRB     0x9122u
-#define JOY_UP       0x04u
-#define JOY_DOWN     0x08u
-#define JOY_LEFT     0x10u
-#define JOY_BTN      0x20u
-#define JOY_RIGHT    0x80u
+// #define JOY_PA       0x9111u
+// #define JOY_PB       0x9120u
+// #define JOY_DDRB     0x9122u
+// #define JOY_UP       0x04u
+// #define JOY_DOWN     0x08u
+// #define JOY_LEFT     0x10u
+// #define JOY_BTN      0x20u
+// #define JOY_RIGHT    0x80u
 
 #define VIC_BASS     0x900Au
 #define VIC_ALTO     0x900Bu
@@ -145,19 +147,29 @@ static char* PRESS_KEY="Press key!";
 static unsigned int totSteps=0;
 #endif
 
+static char floating=0; //controls gravity a bit
 static unsigned char playfield[1024];
 static unsigned int viewxy;
-#ifdef SIDEBYSIDE
-  static unsigned int buddyxy;
-#endif
 static unsigned int spotxy;
 static unsigned int playerxy;
-static unsigned int blockspot;
+// static unsigned int blockspot;
 static unsigned int monsterCount;
 static unsigned int score;      /* packed 4-digit BCD, $0000–$9999 */
 static unsigned int hiscore;    /* packed BCD; unsigned compare is valid */
 static unsigned int rng16;
 static unsigned int bulletxy;
+#ifdef SIDEBYSIDE
+    static char playertwo=0; //set to 1 for playertwo otherwise playerone, a turn by turn mode variable
+  static unsigned int score1;      /* packed 4-digit BCD, $0000–$9999 */
+  static unsigned int score2;      /* packed 4-digit BCD, $0000–$9999 */
+  static unsigned int viewxy2;
+  static unsigned int playerxy2;
+  static unsigned int bulletxy2;
+  static unsigned char bulletDir2;
+  static unsigned char bulletRange2;  
+  static unsigned char facing2;
+  static unsigned char jumpptr2;
+#endif
 static unsigned char jumpptr;
 static unsigned char charBank;
 static unsigned char charsetReady;
@@ -190,11 +202,75 @@ static unsigned char tileColors[16] = {
     COLOR_RED, COLOR_YELLOW, COLOR_WHITE, COLOR_YELLOW       /* D c W (15) */
 };
 
+//////////////////////////////////////////// key board logic
+/* Raw latched hardware reads */
+unsigned char via1_a;
+unsigned char via2_b;
+unsigned char k0, k1, k2, k3, k4, k5, k6, k7;
+
+/* Joystick macros (active-high) */
+#define JOY_UP()    (!(via1_a & 0x04))   /* PA2 */
+#define JOY_DOWN()  (!(via1_a & 0x08))   /* PA3 */
+#define JOY_LEFT()  (!(via1_a & 0x10))   /* PA4 */
+#define JOY_BUTTON()  (!(via1_a & 0x20))   /* PA5 */
+#define JOY_RIGHT() (!(via2_b & 0x80))   /* PB7 */
+
+#define K_W() (k1 & 0x02)
+#define K_A() (k2 & 0x02)
+#define K_D() (k2 & 0x04)
+#define K_X() (k3 & 0x04)
+#define K_J() (k2 & 0x10)
+#define K_Q() (k6 & 0x01)
+#define K_P() (k1 & 0x20)
+#define K_Z() (k4 & 0x02)
+#define K_LSHIFT() (k3 & 0x02)
+#define K_CONTROL() (k2 & 0x01)
+#define K_H() (k5 & 0x08)
+
+void read_inputs(void)
+{
+    unsigned char old_ddrb;
+
+    __asm__("sei");
+
+    old_ddrb = PEEK(0x9122);
+
+    /* 1. Read P2 Joystick Right (VIA2 PB7 as input) */
+    POKE(0x9122, old_ddrb & 0x7F);
+    via2_b = PEEK(0x9120);
+
+    /* 2. Read P2 Joystick Up/Down/Left/Fire (VIA1 PA2..PA5) */
+    via1_a = PEEK(0x9111);
+
+    /* 3. Unrolled keyboard scan */
+    POKE(0x9122, 0xFF);
+    POKE(0x9120, 0xFE); k0 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0xFD); k1 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0xFB); k2 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0xF7); k3 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0xEF); k4 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0xDF); k5 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0xBF); k6 = (unsigned char)~PEEK(0x9121);
+    POKE(0x9120, 0x7F); k7 = (unsigned char)~PEEK(0x9121);
+
+    /* 4. Restore VIA2 state */
+    POKE(0x9120, 0xFF);
+    POKE(0x9122, old_ddrb);
+
+    __asm__("cli");
+}
+////////////////////////////////////////////end keyboard logic
+
+
 /* addScore and pumpVideo are defined below. The rest are the game's. */
 static void addScore(unsigned char n);
 static void pumpVideo(void);
 static void shootCell(unsigned int dest, unsigned char hit);
-static void movePlayer(void);
+#ifdef SIDEBYSIDE
+ static void movePlayer(void);
+#else
+ static void movePlayer(void);
+#endif
 static void moveMonsters(unsigned char raster);
 static void gameStep(void);
 static void restoreStoryLine(void);
@@ -345,6 +421,7 @@ static void drawView(void)
 
 #endif
 
+#ifndef SIDEBYSIDE
 // SPEEDY version
 static void drawView(void)
 {
@@ -413,7 +490,7 @@ static void drawView(void)
         color_ptr  += COLS;
     }
 }
-
+#endif
 #ifdef SIDEBYSIDE
 static void drawViewAt(unsigned int screen_offset, unsigned int view_xy)
 {
@@ -486,6 +563,7 @@ static void drawViewAt(unsigned int screen_offset, unsigned int view_xy)
 
 
 #define syncView()   viewxy = (playerxy - VIEW_CEN) & MAP_WRAP;
+#define syncView2()   viewxy2 = (playerxy2 - VIEW_CEN) & MAP_WRAP;
 
 
 
@@ -600,8 +678,8 @@ static void waitFireOrKey(void)
     for (;;) {
         rand8();
         rand16();
-        if (GETKEY() != KEY_NONE || (PEEK(JOY_PA) & JOY_BTN) == 0 ||
-            (PEEK(SHFLAG) & SHIFT)) {
+        read_inputs();
+        if (GETKEY() != KEY_NONE || JOY_BUTTON()) {
             return;
         }
     }
@@ -613,8 +691,8 @@ static void waitFireOrKeyPump(void)
     for (;;) {
         rand8();
         rand16();
-        if (GETKEY() != KEY_NONE || (PEEK(JOY_PA) & JOY_BTN) == 0 ||
-            (PEEK(SHFLAG) & SHIFT)) {
+        read_inputs();
+        if (GETKEY() != KEY_NONE || JOY_BUTTON()) {
             return;
         }
         pumpVideo();
@@ -762,11 +840,18 @@ static unsigned int incBcd(unsigned int n)
 
 #define cellId(xy) ((unsigned char)(playfield[xy] & CELL_ID_FILTER))
 
+// is true if the xy is within +- 4 rows of the player 
+#define NEAR_PLAYER(xy,playerxy) ((((xy) - (playerxy) + 128u) & MAP_WRAP) < 256u)
+
 static void putTileRandomly(unsigned char tile)
 {
     unsigned int xy;
-
-    xy = (playerxy + 256u + rand512()) & MAP_WRAP;
+    #ifdef SIDEBYSIDE
+        xy=rand16() & MAP_WRAP;
+        if(NEAR_PLAYER(xy,playerxy) || NEAR_PLAYER(xy,playerxy2)) return;
+    #else
+        xy = (playerxy + 256u + rand512()) & MAP_WRAP;
+    #endif
     if (cellId(xy) != TILE_BLANK) {
         return;
     }
@@ -820,12 +905,12 @@ static void clearHud(void){
 
 static void drawHud(void)
 {
-    unsigned int base;
+    // unsigned int base;
 
     //the if check stops the flicker
     if(score<2) cclearxy(0, HUD_ROW, COLS);
 
-    base = (unsigned int)HUD_ROW * COLS + HUD_COL;
+    #define base  ((unsigned int)HUD_ROW * COLS + HUD_COL)
     POKE(SCREEN + base + 0, 83);
     POKE(COLOR + base + 0, COLOR_YELLOW);
     POKE(SCREEN + base + 1, 58);
@@ -856,7 +941,8 @@ static void drawHud(void)
 
     //the if check stops the flicker
     if(score<2) cclearxy(0, HISCORE_ROW, COLS);
-    base = (unsigned int)HISCORE_ROW * COLS + HISCORE_COL;
+    #undef base
+    #define base ((unsigned int)HISCORE_ROW * COLS + HISCORE_COL)
     POKE(SCREEN + base + 0, 72);
     POKE(COLOR + base + 0, COLOR_YELLOW);
     POKE(SCREEN + base + 1, 73);
@@ -864,6 +950,31 @@ static void drawHud(void)
     POKE(SCREEN + base + 2, 58);
     POKE(COLOR + base + 2, COLOR_YELLOW);
     pokeBcd4(base + 3, hiscore);
+
+    #ifdef SIDEBYSIDE
+
+    #undef base
+    #define base ((unsigned int)(HISCORE_ROW+1) * COLS + 0)
+    POKE(SCREEN + base + 0, 83);
+    POKE(COLOR + base + 0, COLOR_YELLOW);
+    POKE(SCREEN + base + 1, '1');
+    POKE(COLOR + base + 1, COLOR_YELLOW);
+    POKE(SCREEN + base + 2, 58);
+    POKE(COLOR + base + 2, COLOR_YELLOW);
+    pokeBcd4(base + 3, score1);
+
+    #undef base
+    #define base ((unsigned int)(HISCORE_ROW+1) * COLS + 12)
+    POKE(SCREEN + base + 0, 83);
+    POKE(COLOR + base + 0, COLOR_YELLOW);
+    POKE(SCREEN + base + 1, '2');
+    POKE(COLOR + base + 1, COLOR_YELLOW);
+    POKE(SCREEN + base + 2, 58);
+    POKE(COLOR + base + 2, COLOR_YELLOW);
+    pokeBcd4(base + 3, score2);
+    
+    #endif
+
 }
 
 static void addScore(unsigned char n)
@@ -877,6 +988,10 @@ static void addScore(unsigned char n)
             }
         }
     }
+    #ifdef SIDEBYSIDE
+        if(playertwo) score2 = incBcd(score2);
+        else score1 = incBcd(score1);
+    #endif
     drawHud();
 }
 
@@ -909,6 +1024,12 @@ static void startLevel(void)
         }
     }
     playerxy = playerStart[idx];
+    #ifdef SIDEBYSIDE
+        playerxy2 = playerxy;
+        facing2 = UPDIR;
+        bulletRange2 = 0;
+        jumpptr2 = 0;
+    #endif
     facing = UPDIR;
     playfield[playerxy] = PACKED_PLAYER();
     bulletRange = 0;
@@ -916,6 +1037,9 @@ static void startLevel(void)
     hasKey = 0;   
     liveLevel = mapIndex + 1u;
     syncView();
+    #ifdef SIDEBYSIDE
+        syncView2();
+    #endif
     if (!firstMap) {
         addScore(1);
     } else {
@@ -950,6 +1074,9 @@ static void startRun(void)
     cputs(PRESS_KEY);
     waitFireOrKeyPump();
     score = 0;
+    #ifdef SIDEBYSIDE
+        score1=score2=0;
+    #endif
     cclearxy(0, VIEW_ROW + VIEW_H, COLS);
     drawNewLevelMsg();
     clearHelpLine();
@@ -994,8 +1121,13 @@ static void spawnMonster(void)
     #endif
     putTileRandomly(TILE_BOMB);
     // now see if we can place a monster
+    #ifdef SIDEBYSIDE
+        xy=rand16() & MAP_WRAP;
+        if(NEAR_PLAYER(xy,playerxy) || NEAR_PLAYER(xy,playerxy2)) return;
+    #else
+        xy = (playerxy + 256u + ( rand512())) & MAP_WRAP;
+    #endif
     id = (unsigned char)((rand8()>175) ? TILE_PATROL : TILE_SEEKER);
-    xy = (playerxy + 256u + ( rand512())) & MAP_WRAP;
     if (cellId(xy) != TILE_BLANK) {
         return;
     }
@@ -1103,13 +1235,44 @@ static void moveBullet(void)
     playfield[playerxy] = PACKED_PLAYER();
 }
 
+#ifdef SIDEBYSIDE
+static void moveBullet2(void)
+{
+    unsigned int dest;
+    unsigned char hit;
+    if (!bulletRange2) {
+        return;
+    }
+    dest = (bulletxy2 + dirDelta[bulletDir2]) & MAP_WRAP;
+    if (bulletxy2 != playerxy2 && cellId(bulletxy2) == TILE_BULLET) {
+        playfield[bulletxy2] = 0; //erase bullet
+    }
+    hit = cellId(dest);
+    --bulletRange2;
+    if( hit==TILE_PLAYER) {
+        //ignore running into player
+    }else if (hit != TILE_BLANK) {
+        shootCell(dest, hit);
+        bulletRange2 = 0;
+    } else if (bulletRange2) {
+        playfield[dest] = TILE_BULLET;
+        bulletxy2 = dest;
+    }
+    playfield[playerxy2] = PACKED_PLAYER();
+}
+#endif
+
 static unsigned char seekerDir(unsigned int pos)
 {
     unsigned int diff;
     //if(rand8() < 16) return randDir();  //1/16 of time go random direction
 
     /* diff = (seeker - player) & 1023; near on the ring is left/right. */
-    diff = (pos - playerxy) & MAP_WRAP;
+    #if SIDEBYSIDE
+        diff = (pos - (score&1 ? playerxy : playerxy2)) & MAP_WRAP;
+    #else
+        diff = (pos - playerxy) & MAP_WRAP;
+    #endif
     if (diff < 16u) {
         return LEFTDIR;
     }
@@ -1187,7 +1350,7 @@ static void pumpVideo(void)
         drawView();
     #else
         drawViewAt((unsigned int)VIEW_ROW * COLS + 0u, viewxy);
-        drawViewAt((unsigned int)VIEW_ROW * COLS + (unsigned int)COLS/2, buddyxy);
+        drawViewAt((unsigned int)VIEW_ROW * COLS + (unsigned int)COLS/2, viewxy2);
     #endif
 
     if (pendingLevel) {
@@ -1210,7 +1373,7 @@ static void initVideo(void)
 {
     POKE(VIC_COLS, PEEK(VIC_COLS) & 0x7F);
     POKE(CURSOR_FLAG, 1);
-    POKE(JOY_DDRB, PEEK(JOY_DDRB) & (unsigned char)~JOY_RIGHT);
+    // POKE(JOY_DDRB, PEEK(JOY_DDRB) & (unsigned char)~JOY_RIGHT);
 
     bgcolor(COLOR_BLACK);
     bordercolor(COLOR_BLACK);
@@ -1227,13 +1390,13 @@ static void initVideo(void)
 
 static void warpLevels(void)
 {
-    unsigned char ddr;
+    // unsigned char ddr;
     unsigned char char1, char2;
     silenceVic();
     /* $9122 bit 7 is an input for joystick right, so the Kernal never
        strobes keyboard column 7 (2, 4, 6, 8, 0). Drive it for this prompt. */
-    ddr = PEEK(JOY_DDRB);
-    POKE(JOY_DDRB, ddr | JOY_RIGHT);
+    // ddr = PEEK(JOY_DDRB);
+    // POKE(JOY_DDRB, ddr | JOY_RIGHT);
     gotoxy(0, HUD_ROW);
     cputs("Secret Code: ??    ");
     gotoxy(13, HUD_ROW);
@@ -1241,7 +1404,7 @@ static void warpLevels(void)
     cputc(upperGlyph(char1));
     char2 = readPetscii();
     cputc(upperGlyph(char2));
-    POKE(JOY_DDRB, ddr);
+    // POKE(JOY_DDRB, ddr);
     //char1 becomes the entered code
     if( char1=='x' && char2=='y'){
         cheatScroll();
@@ -1272,15 +1435,23 @@ static void warpLevels(void)
 
 static void gameStep(void)
 {
+    read_inputs();
     if((frame & 1)==0) {
-        unsigned char k=GETKEY();
-        if (k == KEY_Q) {
-            quitRun = 1;
+        // unsigned char k=GETKEY();
+        if (K_Q()) {
+            silenceVic();
+            gotoxy(6, HUD_ROW + 1);
+            cputs("Quit? y/n");
+            while (GETKEY() != KEY_Y && GETKEY() != KEY_N) {
+            }
+            if(GETKEY()==KEY_Y) quitRun = 1;
+            gotoxy(6, HUD_ROW + 1);
+            cputs("         ");
             return;
-        }else if (k == KEY_P) {
+        }else if (K_P()) {
             pauseRun();
             return;
-        }else if (k == KEY_W){
+        }else if (K_H()){
             warpLevels();
             return;
         }
@@ -1289,16 +1460,99 @@ static void gameStep(void)
     ++frame;
 
     #ifdef SCROLLS
-        if( frame & 1)   movePlayer();
-        moveBullet();
+        #ifdef SIDEBYSIDE
+            if( frame & 1)  {
+                playertwo=0;
+                movePlayer(); //one
+                syncView();
+            }else {
+                //yuck player swap
+                unsigned int playerxysave=playerxy;
+                unsigned int bulletxysave=bulletxy;
+                unsigned char bulletDirsave=bulletDir;
+                unsigned char bulletRangesave=bulletRange;  
+                unsigned char facingsave=facing;
+                
+                playerxy=playerxy2;
+                bulletxy=bulletxy2;
+                bulletDir=bulletDir2;
+                bulletRange=bulletRange2;
+                facing=facing2;
+                playertwo=1;
+                movePlayer(); //two
+
+                playerxy2=playerxy;  playerxy=playerxysave;
+                bulletxy2=bulletxy;  bulletxy=bulletxysave;
+                bulletDir2=bulletDir; bulletDir=bulletDirsave;
+                bulletRange2=bulletRange; bulletRange=bulletRangesave;
+                facing2=facing; facing=facingsave;
+
+                syncView2();
+            }
+            playertwo=0;
+            moveBullet();
+            playertwo=1;
+            moveBullet2();
+        #else
+            //single player
+            if( frame & 1)   {
+                movePlayer();
+                syncView();
+            }
+            moveBullet();
+        #endif
         if(!(frame & 1)) moveMonsters(RASTER_OFF_EARLY+2);
         moveMonsters(RASTER_OFF_EARLY);
     #else
-        //caves
+        // CAVES
         if(frame & 1) {
-            movePlayer();
+            floating++;
+            #ifndef SIDEBYSIDE
+                movePlayer();
+            #else
+                playertwo=0;
+                movePlayer();
+                {
+                    //yuck player swap
+                    unsigned int playerxysave=playerxy;
+                    unsigned int bulletxysave=bulletxy;
+                    unsigned char bulletDirsave=bulletDir;
+                    unsigned char bulletRangesave=bulletRange;  
+                    unsigned char facingsave=facing;
+                    unsigned char jumpptrsave=jumpptr;
+                    char aimOnlyModeSave=aimOnlyMode;
+
+                    playerxy=playerxy2;
+                    bulletxy=bulletxy2;
+                    bulletDir=bulletDir2;
+                    bulletRange=bulletRange2;
+                    facing=facing2;
+                    jumpptr=jumpptr2;
+                    aimOnlyMode=aimOnlyMode2;
+
+                    playertwo=1;
+                    movePlayer(); //two
+
+                    playerxy2=playerxy;  playerxy=playerxysave;
+                    bulletxy2=bulletxy;  bulletxy=bulletxysave;
+                    bulletDir2=bulletDir; bulletDir=bulletDirsave;
+                    bulletRange2=bulletRange; bulletRange=bulletRangesave;
+                    facing2=facing; facing=facingsave;
+                    jumpptr2=jumpptr; jumpptr=jumpptrsave;
+                    aimOnlyMode2=aimOnlyMode; aimOnlyMode=aimOnlyModeSave;
+                }
+                syncView2();
+            #endif
+            syncView();
         }
+        #ifdef SIDEBYSIDE
+            playertwo=0;
+        #endif
         moveBullet(); 
+        #ifdef SIDEBYSIDE
+            playertwo=1;
+            moveBullet2();
+        #endif
         if(!(frame & 1)) moveMonsters(RASTER_OFF_EARLY+2);
         moveMonsters(RASTER_OFF_EARLY);
     #endif 
@@ -1307,12 +1561,15 @@ static void gameStep(void)
 int main(void)
 {
     viewxy = 0;
-    #ifdef SIDEBYSIDE
-        buddyxy = 0;
-    #endif
     playerxy = PLAYER_START;
+    #ifdef SIDEBYSIDE
+        viewxy2 = 0;
+        playerxy2=PLAYER_START;
+        score1=score2=0;
+        facing2=DOWNDIR;
+    #endif
     jumpptr = 0;
-    blockspot = 0;
+    // blockspot = 0;
     rng = rng16 = 1;
     score = 0;
     hiscore = 0;
@@ -1326,6 +1583,10 @@ int main(void)
     unpackMap(0);
     playfield[playerxy] = PACKED_PLAYER();
     syncView();
+    #ifdef SIDEBYSIDE
+        playfield[playerxy2] = PACKED_PLAYER();
+        syncView2();
+    #endif
 
     initVideo();
 

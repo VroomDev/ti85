@@ -14,8 +14,18 @@
 
 // COMMODORE VIC20 22 columns by 23 rows
 
-#define VIEW_W       13
-#define VIEW_H       8
+#ifdef SIDEBYSIDE
+
+    #define VIEW_W       9
+    #define VIEW_H       8
+
+#else
+
+    #define VIEW_W       13
+    #define VIEW_H       8
+
+#endif
+
 /* HELP_TEXT stores bank-0 PETSCII 0xA0+slot; drawHelpLine adds charBank<<4. */
 #define G_PLAYER "\xA1" /* 0xA0 + TILE_PLAYER */
 #define G_SCROLL "\xA2" /* 0xA0 + TILE_SCROLL */
@@ -31,8 +41,7 @@
                    "get " G_COIN ", " \
                    "use " G_KEY " to unlock " G_DOOR "  and " \
                    "avoid " G_PATROL " " G_SEEKER " " G_BOMB " " G_FIRE "." \
-                   "Use Joystick or Shift " \
-                   "C= M,. to move. W to warp."
+                   "Use Joystick or WAXD,cntrlfires. H to hop."
                 
 #define HELP_LEN   22
 #define HELP_ROWS  6
@@ -44,6 +53,13 @@ static unsigned int mapIndex;
 static unsigned int liveLevel;
 
 #define CAVES 1
+
+
+static char aimOnlyMode=0;
+#ifdef SIDEBYSIDE
+    static char aimOnlyMode2=0;
+#endif
+
 #include "../vic20engine/engine.h"
 
 static const unsigned char tileFlags[16] = {
@@ -136,7 +152,11 @@ static void moveMonsters(unsigned char raster)
                 dest = (spotxy + dirDelta[dir]) & MAP_WRAP;
             }
             tryMove(spotxy, dest, id);
-        }else if( id==TILE_PLAYER && spotxy!=playerxy){ //other humans
+        }else if( id==TILE_PLAYER && spotxy!=playerxy
+#ifdef SIDEBYSIDE
+            && spotxy!=playerxy2
+#endif
+        ){ //other humans
             //see if there is something to shoot at if not then move
             if ( !bulletRange) {
                 if(hurtDur){ //aggressive mode
@@ -176,13 +196,13 @@ static void moveMonsters(unsigned char raster)
     #endif
 }
 
-static char alternate=0;
-static char aimOnlyMode=0;
-
+#ifdef SIDEBYSIDE
 static void movePlayer(void){
-    unsigned char key;
-    unsigned char pa;
-    unsigned char pb;
+#else
+static void movePlayer(void){
+#endif    // unsigned char key;
+    // unsigned char pa;
+    // unsigned char pb;
     unsigned char shooting;
     unsigned char jumpHeld;
     unsigned char downHeld;
@@ -195,19 +215,28 @@ static void movePlayer(void){
     unsigned int hl;
     unsigned int old;
 
-    alternate++;
 
-    key = GETKEY();
-    pa = PEEK(JOY_PA);
-    pb = PEEK(JOY_PB);
-    {
-        unsigned char sh = PEEK(SHFLAG);
-        shooting = (unsigned char)((pa & JOY_BTN) == 0 || (sh & SHIFT));
-        jumpHeld = (unsigned char)((pa & JOY_UP) == 0 || (sh & CBM));
+    #ifdef SIDEBYSIDE
+    if(!playertwo){ //keyboard
+        shooting = (unsigned char)(K_CONTROL());
+        jumpHeld = (unsigned char)(K_W() );
+        downHeld = (unsigned char)( K_X());
+        leftHeld = (unsigned char)( K_A());
+        rightHeld = (unsigned char)( K_D());
+    }else{ //joystick
+        shooting = (unsigned char)(JOY_BUTTON());
+        jumpHeld = (unsigned char)(JOY_UP() );
+        downHeld = (unsigned char)( JOY_DOWN());
+        leftHeld = (unsigned char)( JOY_LEFT());
+        rightHeld = (unsigned char)( JOY_RIGHT());
     }
-    downHeld = (unsigned char)(key == KEY_COMMA || (pa & JOY_DOWN) == 0);
-    leftHeld = (unsigned char)(key == KEY_M || (pa & JOY_LEFT) == 0);
-    rightHeld = (unsigned char)(key == KEY_PERIOD || (pb & JOY_RIGHT) == 0);
+    #else
+        shooting = (unsigned char)(JOY_BUTTON() || K_CONTROL());
+        jumpHeld = (unsigned char)(JOY_UP() || K_W());
+        downHeld = (unsigned char)( JOY_DOWN() || K_X());
+        leftHeld = (unsigned char)( JOY_LEFT() || K_A());
+        rightHeld = (unsigned char)( JOY_RIGHT() || K_D());
+    #endif
 
     if(shooting && !downHeld && !leftHeld && !rightHeld && !jumpHeld) aimOnlyMode=1;
     if(!shooting) aimOnlyMode=0;
@@ -229,7 +258,7 @@ static void movePlayer(void){
 
 
     hl = 0;
-    if((alternate & 1) != 0){
+    if((floating & 1) != 0){
         if(jumpptr==1){
             --jumpptr; //float a bit
         }else if (jumpptr != 0) {
@@ -288,6 +317,8 @@ static void movePlayer(void){
         playerxy = dest;
         playfield[dest] = TILE_PLAYER;
         playfield[old] = 0;
+    }else{
+        playfield[playerxy] = PACKED_PLAYER(); //PACKED
     }
 
     if (shooting && !bulletRange) {
@@ -300,12 +331,12 @@ static void movePlayer(void){
 
     }else if (hit == TILE_PATROL || hit == TILE_SEEKER) {
         hurtPlayer();
-        syncView();
+        // syncView();
         return;
     }else if (hit == TILE_COIN) {
         addScore(1);
         playCoin();
-        syncView();
+        // syncView();
         return;
     }else if (hit == TILE_FIRE) {
         hurtPlayer();
@@ -314,25 +345,25 @@ static void movePlayer(void){
             playerxy = playerStart[mapIndexOf()];
             playfield[playerxy] = TILE_PLAYER;
         }
-        syncView();
+        // syncView();
         return;
     }else if (hit == TILE_BOMB) {
         hurtPlayer();
-        syncView();
+        // syncView();
         return;
     } else  if (hit == TILE_KEY && !hasKey) {
         hasKey = 1;
         playfield[dest] = 0;
         playCoin();
         drawHud();
-        syncView();
+        // syncView();
         return;
     } else if (hit == TILE_DOOR && hasKey) {
         hasKey = 0;
         playfield[dest] = 0;
         playCoin();
         drawHud();
-        syncView();
+        // syncView();
         return;
     } else  if (hit == TILE_SCROLL) {
         playfield[dest] = 0;
@@ -340,9 +371,9 @@ static void movePlayer(void){
         playCoin();
         ++mapIndex;
         pendingLevel = 1;
-        syncView();
+        // syncView();
         return;
     }
 
-    syncView();
+    // syncView();
 }

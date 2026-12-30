@@ -16,8 +16,8 @@
 
 #ifdef SIDEBYSIDE
 
-    #define VIEW_W       8
-    #define VIEW_H       8
+    #define VIEW_W       9
+    #define VIEW_H       9
 
 #else
 
@@ -41,7 +41,7 @@
                    "get " G_COIN "," \
                    "unlock" G_DOOR " with " G_KEY " " \
                    "avoid " G_PATROL " " G_SEEKER " " G_BOMB G_FIRE "!" \
-                   "Use Joystick or ijlm, shift fires.W to warp."
+                   "Use Joystick or WAXD, cntrl fires. H to hop."
                 
 #define HELP_LEN   22
 #define HELP_ROWS  5
@@ -222,7 +222,11 @@ static void moveMonsters(unsigned char raster) //FLAT
             if(!tryMove(spotxy, dest, packed)){
                 playfield[spotxy]=packed;
             }
-        }else if( id==TILE_PLAYER && spotxy!=playerxy){ //other humans
+        }else if( id==TILE_PLAYER && spotxy!=playerxy
+        #ifdef SIDEBYSIDE
+        && spotxy!=playerxy2
+        #endif
+        ){ //other humans
             //see if there is something to shoot at if not then move
             if (!fireHolds && !bulletRange) {
                 if(hurtDur){ //aggressive mode
@@ -264,7 +268,7 @@ static void moveMonsters(unsigned char raster) //FLAT
                 }
             }
             #ifdef SIDEBYSIDE
-                buddyxy= (spotxy - VIEW_CEN) & MAP_WRAP;
+                // view2xy= (spotxy - VIEW_CEN) & MAP_WRAP;
             #endif
             packed = (unsigned char)(id | (dir << 4));
             playfield[spotxy]=packed;
@@ -309,12 +313,14 @@ static unsigned char locRand(unsigned int x)
 }
 
 
-
-
+#ifdef SIDEBYSIDE
 static void movePlayer(void){
-    unsigned char key;
-    unsigned char pa;
-    unsigned char pb;
+#else
+static void movePlayer(void){
+#endif
+    // unsigned char key;
+    // unsigned char pa;
+    // unsigned char pb;
     unsigned char shooting;
     unsigned char upHeld;
     unsigned char downHeld;
@@ -328,25 +334,36 @@ static void movePlayer(void){
     unsigned int old;
 
 
-    key = GETKEY();
-    pa = PEEK(JOY_PA);
-    pb = PEEK(JOY_PB);
-    {
-        unsigned char sh = PEEK(SHFLAG);
-        shooting = (unsigned char)((pa & JOY_BTN) == 0 || (sh & SHIFT));
-        if(shooting){
-            if(fireHolds<MAX_BULLETS) fireHolds++;
-        }else if(fireHolds>0){
-            fireHolds >>= 2;
+    #ifdef SIDEBYSIDE
+        if(!playertwo){ //keyboard
+            shooting = (unsigned char)(K_CONTROL());
+            upHeld = (unsigned char)(K_W() );
+            downHeld = (unsigned char)( K_X());
+            leftHeld = (unsigned char)( K_A());
+            rightHeld = (unsigned char)( K_D());
+        }else{ //joystick
+            shooting = (unsigned char)(JOY_BUTTON());
+            upHeld = (unsigned char)(JOY_UP() );
+            downHeld = (unsigned char)( JOY_DOWN());
+            leftHeld = (unsigned char)( JOY_LEFT());
+            rightHeld = (unsigned char)( JOY_RIGHT());
         }
-    }
-    upHeld = (unsigned char)((pa & JOY_UP) == 0 || (key == KEY_I));
-    downHeld = (unsigned char)(key == KEY_M || (pa & JOY_DOWN) == 0);
-    leftHeld = (unsigned char)(key == KEY_J || (pa & JOY_LEFT) == 0);
-    rightHeld = (unsigned char)(key == KEY_L || (pb & JOY_RIGHT) == 0);
+    #else
+        shooting = (unsigned char)(JOY_BUTTON() || K_CONTROL());
+        upHeld = (unsigned char)(JOY_UP() || K_W());
+        downHeld = (unsigned char)( JOY_DOWN() || K_X());
+        leftHeld = (unsigned char)( JOY_LEFT() || K_A());
+        rightHeld = (unsigned char)( JOY_RIGHT() || K_D());
+    #endif
+
+
 
     hl = 0;
-
+    if(shooting){
+        if(fireHolds<MAX_BULLETS) fireHolds++;
+    }else if(fireHolds>0){
+        fireHolds >>= 2;
+    }
     if (downHeld) {
         if (!shooting /*|| fireHolds>FIRES_BEFORE_MOVE*/) {
             hl = DOWNDELTA;
@@ -386,6 +403,8 @@ static void movePlayer(void){
         playerxy = dest;
         playfield[dest] = PACKED_PLAYER(); //PACKED
         playfield[old] = 0;
+    }else{
+        playfield[playerxy] = PACKED_PLAYER(); //PACKED
     }
 
     /* Regarding: Push boulder (TILE_BULLET) or another human (TILE_PLAYER).
@@ -416,7 +435,7 @@ static void movePlayer(void){
 
     }else if (hit == TILE_PATROL || hit == TILE_SEEKER) {
         hurtPlayer();
-        syncView();
+        // syncView();
         return;
     }else if (hit == TILE_TREE) {
         //deterministic random
@@ -441,7 +460,7 @@ static void movePlayer(void){
     }else if (hit == TILE_COIN) { // coin is not solid so it is erased in one step
         addScore(1);
         playCoin();
-        syncView();
+        // syncView();
         return;
     }else if (hit == TILE_FIRE) {
         hurtPlayer();
@@ -450,25 +469,25 @@ static void movePlayer(void){
             playerxy = playerStart[mapIndexOf()];
             playfield[playerxy] = PACKED_PLAYER();
         }
-        syncView();
+        // syncView();
         return;
     }else if (hit == TILE_BOMB) {
         hurtPlayer();
-        syncView();
+        // syncView();
         return;
     } else  if (hit == TILE_KEY && !hasKey) {
         hasKey = 1;
         playfield[dest] = 0;
         playCoin();
         drawHud();
-        syncView();
+        // syncView();
         return;
     } else if (hit == TILE_DOOR && hasKey) {
         hasKey = 0;
         playfield[dest] = 0;
         playCoin();
         drawHud();
-        syncView();
+        // syncView();
         return;
     } else  if (hit == TILE_SCROLL) {
         playfield[dest] = 0;
@@ -476,10 +495,16 @@ static void movePlayer(void){
         playCoin();
         ++mapIndex;
         pendingLevel = 1;
-        syncView();
+        // syncView();
         return;
-    }else if ( (hit==TILE_BULLET && !bulletRange) || (hit==TILE_PLAYER && dest!=playerxy)){
-        if(hit==TILE_PLAYER) playBounce2();
+    }else if ( (hit==TILE_BULLET && !bulletRange) 
+    #ifndef SIDEBYSIDE
+    || (hit==TILE_PLAYER && dest!=playerxy)
+    #endif
+    ){
+        if(hit==TILE_PLAYER) {
+            playBounce2();
+        }
         { //Boulder movement logic:
             unsigned int bdest;
             unsigned char bhit;
@@ -517,5 +542,5 @@ static void movePlayer(void){
         }
     }
 
-    syncView();
+    // syncView();
 }

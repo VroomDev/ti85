@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set VICE=%USERPROFILE%\GTK3VICE-3.10-win64\bin
-
+rem set VICE=%USERPROFILE%\SDL2VICE-3.10-win64\bin
 if not defined GAME set "GAME=%~dp0"
 if not defined DEFAULTLVL set "DEFAULTLVL=POCMAN.LVL"
 

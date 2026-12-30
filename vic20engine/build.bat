@@ -14,9 +14,14 @@ cd /d "%GAME%"
 if "%~1"=="" (
   set "LVLFILE=%LVLDIR%\%DEFAULTLVL%"
   set "PRGNAME=%DEFAULTLVL:.LVL=.prg%"
+  set "PRGNAME2=%DEFAULTLVL:.LVL=-P2.prg%"
+
 ) else (
+
   set "LVLFILE=%~1"
   set "PRGNAME=%~n1.prg"
+  set "PRGNAME2=%~n1-P2.prg"
+
 )
 
 set "PRGDIR=%GAME%prg"
@@ -37,6 +42,9 @@ del "%PRGDIR%\header.s.*.o" 2>nul
 
 cl65 -O -Cl -t vic20 -C "%~dp0vic20-map.cfg" -o "%PRGDIR%\%PRGNAME%" "%~dp0header.s" main.c
 if errorlevel 1 exit /b 1
-
 echo Built %PRGDIR%\%PRGNAME%
+
+cl65 -O -Cl -t vic20 -C "%~dp0vic20-map.cfg" -DSIDEBYSIDE -o "%PRGDIR%\%PRGNAME2%" "%~dp0header.s" main.c
+if errorlevel 1 exit /b 1
+echo Built %PRGDIR%\%PRGNAME2%
 exit /b 0
